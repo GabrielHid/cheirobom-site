@@ -120,7 +120,7 @@ function reveals() {
       gsap.from(img, { scale: 1.08, duration: 1.6, ease: 'power3.out' });
       continue;
     }
-    if (img.closest('.gallery, .hl-photo')) continue;
+    if (img.closest('.gallery, .hl-photo, .plate')) continue;
     if (img.classList.contains('place-sign') || img.closest('.map')) continue;
     gsap.fromTo(
       img,
@@ -154,6 +154,21 @@ function sketches() {
       stagger: long ? 0.05 : 0.08,
       scrollTrigger: { trigger: svg, start: 'top 90%', once: true },
     });
+  }
+}
+
+// Cardápio: o selo do topo é carimbado na folha; os pratos chegam na mesa girando, como quem serve.
+// No desktop, a comida gira devagar dentro do prato com a rolagem (o círculo inscrito cobre a foto em
+// qualquer ângulo, sem canto aparecendo).
+function plates() {
+  const seal = document.querySelector('.menu-seal');
+  if (seal) gsap.from(seal, { scale: 1.35, rotate: '-=22', autoAlpha: 0, duration: 0.9, ease: 'back.out(1.7)', delay: 0.45 });
+  for (const plate of $('.menu-plate')) {
+    gsap.from(plate, { scale: 0.7, rotate: -40, autoAlpha: 0, duration: 1.2, ease: EASE, scrollTrigger: { trigger: plate, start: 'top 88%', once: true } });
+  }
+  if (!finePointer) return;
+  for (const img of $('.plate img')) {
+    gsap.fromTo(img, { rotate: -14 }, { rotate: 14, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
   }
 }
 
@@ -202,6 +217,7 @@ if (root.classList.contains('motion')) {
     headings();
     reveals();
     sketches();
+    plates();
     counters();
     sign();
     footer();

@@ -1,10 +1,38 @@
 ---
+// Cardápio como o impresso da loja, vivo: o topo é o cabeçalho da folha (moldura de filete duplo com cantos
+// recortados, selo da marca abraçado por uma meia coroa de alecrim) e a lista segue em outra folha com a
+// mesma moldura, com um prato ao lado de cada categoria.
+// O texto (título, resumo, itens e preços) continua todo no HTML: as fotos só acompanham.
 import Base from '../layouts/Base.astro';
 import MenuList from '../components/MenuList.astro';
 import OrderPanel from '../components/OrderPanel.astro';
 import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Sketch from '../components/Sketch.astro';
 import { menu } from '../data/menu';
 import { menuSchema } from '../data/schema';
+import { business, whatsappLink } from '../data/business';
+import { getImage } from 'astro:assets';
+import logo from '../../assets/brand/logo.png';
+import costela from '../../assets/generated/pratos/costela.jpg';
+import mesa from '../../assets/generated/pratos/mesa.jpg';
+import salada from '../../assets/generated/pratos/salada.jpg';
+import nhoque from '../../assets/generated/pratos/nhoque.jpg';
+import pudim from '../../assets/generated/pratos/pudim.jpg';
+import kibe from '../../assets/generated/pratos/kibe.jpg';
+
+// O selo original é branco com fundo transparente: vira máscara e o CSS pinta de verde (o logo não é recriado).
+const seal = await getImage({ src: logo, width: 480, format: 'webp' });
+
+// Um prato por categoria. Bebidas fica só com o desenho: não há foto delas.
+const photos: Record<string, { src: ImageMetadata; alt: string }> = {
+  carnes: { src: costela, alt: 'Costela bovina sous vide com farofa em prato azul' },
+  'almoco-completo': { src: mesa, alt: 'Mesa vista de cima com frango assado, farofa e maionese' },
+  acompanhamentos: { src: salada, alt: 'Salada marroquina em cumbuca de barro' },
+  massas: { src: nhoque, alt: 'Nhoque de batata ao molho com queijo ralado' },
+  sobremesas: { src: pudim, alt: 'Pudim de leite condensado inteiro' },
+  'salgados-congelados': { src: kibe, alt: 'Kibe de forno e empadão com o selo da Cheiro Bom' },
+};
 ---
 
 <Base
@@ -14,10 +42,19 @@ import { menuSchema } from '../data/schema';
   schema={[menuSchema()]}
   whatsappMessage="Olá! Vi o cardápio e quero fazer um pedido."
 >
-  <header class="page-head papel">
+  <header class="page-head papel menu-head">
     <div class="wrap">
-      <h1 class="display h-xl">Cardápio da Cheiro Bom Rotisseria</h1>
-      <p class="lead">Rua Nove de Julho, 3925, Araraquara. Domingos, das 9h30 às 14h, com retirada, delivery e encomenda antecipada. Monte seu pedido aqui e envie pelo WhatsApp.</p>
+      <div class="menu-head-sheet print-frame">
+        <div class="menu-head-copy">
+          <p class="caps menu-head-kicker">Rotisseria de família em Araraquara</p>
+          <h1 class="display h-xl">Cardápio da Rotisseria Cheiro Bom</h1>
+          <p class="lead">Rua Nove de Julho, 3925, Araraquara. Domingos, das 9h30 às 14h, com retirada, delivery e encomenda antecipada. Monte seu pedido aqui e envie pelo WhatsApp.</p>
+        </div>
+        <div class="menu-emblem">
+          <Sketch name="louro" class="emblem-wreath" />
+          <span class="menu-seal" role="img" aria-label={`Selo da ${business.name}`}><span class="menu-seal-ink" style={`--seal: url(${seal.src})`}></span></span>
+        </div>
+      </div>
     </div>
   </header>
   <nav class="menu-chips" aria-label="Categorias do cardápio" data-chips>
@@ -25,11 +62,15 @@ import { menuSchema } from '../data/schema';
       {menu.map((section) => <a href={`#${section.id}`}>{section.title}</a>)}
     </div>
   </nav>
-  <div class="band papel flush-top">
+  <div class="band papel flush-top menu-band">
     <div class="wrap order-layout">
-      <div>
-        {menu.map((section) => <MenuList section={section} orderable />)}
+      <div class="menu-sheet print-frame">
+        {menu.map((section) => <MenuList section={section} orderable photo={photos[section.id]} />)}
         <p class="after with-icon" id="feijoada"><Icon name="flame" /><span>Feijoada: consulte a disponibilidade pelo WhatsApp.</span></p>
+        <div class="sheet-foot">
+          <span class="with-icon"><Icon name="map-pin" /><span>{business.street}, {business.city}/{business.region}</span></span>
+          <a class="with-icon" href={whatsappLink('Olá! Vi o cardápio e quero fazer um pedido.')}><Icon name="whatsapp" /><span>{business.phoneDisplay}</span></a>
+        </div>
       </div>
       <OrderPanel />
     </div>

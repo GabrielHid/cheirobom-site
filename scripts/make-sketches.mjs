@@ -159,6 +159,44 @@ function alecrim() {
   return svg(paths, '0 0 120 32');
 }
 
+// Meia coroa de alecrim para abraçar o selo redondo (cabeçalho do cardápio). Dois ramos em arco, com os pés
+// cruzados embaixo, subindo pelos lados. Mesmas folhas do alecrim(). O selo ocupa o círculo de raio 47,5 no
+// centro (62, 62): o desenho tem 124 de lado para o selo medir 100 dentro dele.
+function louro() {
+  const cx = 62, cy = 62, r = 55;
+  const f = (n) => Math.round(n * 10) / 10;
+  const rad = (d) => (d * Math.PI) / 180;
+  const pt = (d) => [cx + r * Math.cos(rad(d)), cy + r * Math.sin(rad(d))];
+  const paths = [];
+  // [ângulo do pé, ângulo da ponta] em graus, 90 = embaixo (y para baixo). O pé passa um pouco do centro.
+  for (const [from, to] of [[100, -18], [80, 198]]) {
+    const dir = Math.sign(to - from);
+    const [x0, y0] = pt(from);
+    const [x1, y1] = pt(to);
+    paths.push(`M${f(x0)} ${f(y0)}A${r} ${r} 0 0 ${dir > 0 ? 1 : 0} ${f(x1)} ${f(y1)}`);
+    let side = 1;
+    for (let t = 0.1; t <= 0.97; t += 0.06) {
+      const d = from + (to - from) * t;
+      const [x, y] = pt(d);
+      // Tangente no sentido em que o ramo cresce.
+      const tx = -Math.sin(rad(d)) * dir;
+      const ty = Math.cos(rad(d)) * dir;
+      const ang = rad(side * 38);
+      const dx = tx * Math.cos(ang) - ty * Math.sin(ang);
+      const dy = tx * Math.sin(ang) + ty * Math.cos(ang);
+      const len = 9 - t * 4.5;
+      const q = [x + dx * len, y + dy * len];
+      const m = [(x + q[0]) / 2, (y + q[1]) / 2];
+      const w = 1.3;
+      const p = [-dy * w, dx * w];
+      paths.push(`M${f(x)} ${f(y)}Q${f(m[0] + p[0])} ${f(m[1] + p[1])} ${f(q[0])} ${f(q[1])}Q${f(m[0] - p[0])} ${f(m[1] - p[1])} ${f(x)} ${f(y)}`);
+      side = -side;
+    }
+  }
+  return svg(paths, '0 0 124 124');
+}
+
 for (const [name, paths] of Object.entries(sketches)) writeFileSync(new URL(`${name}.svg`, out), svg(paths));
 writeFileSync(new URL('alecrim.svg', out), alecrim());
-console.log(`${Object.keys(sketches).length + 1} desenhos em src/assets/sketches/`);
+writeFileSync(new URL('louro.svg', out), louro());
+console.log(`${Object.keys(sketches).length + 2} desenhos em src/assets/sketches/`);
