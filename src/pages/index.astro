@@ -30,7 +30,7 @@ import farofa from '../../assets/raw/farofa.jpg';
 import nhoque from '../../assets/raw/nhoque.jpg';
 import macarrao from '../../assets/raw/macarrao.jpg';
 import pudim from '../../assets/raw/pudim.jpg';
-import mesa from '../../assets/raw/imagem-background.jpg';
+import costelinha from '../../assets/raw/costelinha-barbecue.jpg';
 import salada from '../../assets/raw/salada-marroquina.jpg';
 import kibe from '../../assets/raw/kibe-e-empadao.jpg';
 import letreiro from '../../assets/generated/letreiro.png';
@@ -44,7 +44,7 @@ const heroSizes = '(min-width: 48rem) 32vw, 92vw';
 const ateNatal = temporada.natal.encomendaAte.slice(8, 10) + '/' + temporada.natal.encomendaAte.slice(5, 7);
 const message = 'Olá! Quero encomendar o almoço de domingo.';
 
-// Os três pratos que mais vendem, do maior para o menor destaque.
+// Os três destaques: o frango (carro-chefe) e as duas costelas. O resto fica no índice abaixo e no cardápio completo.
 const highlights = [
   {
     href: '/cardapio/#carnes', photo: frango, alt: 'Frango assado dourado sobre tora de madeira',
@@ -52,14 +52,14 @@ const highlights = [
     cta: 'Ver o frango assado',
   },
   {
-    href: '/cardapio/#almoco-completo', photo: mesa, alt: 'Mesa vista de cima com frango assado, farofa e maionese sobre tábua de madeira',
-    tag: 'Para a família', name: 'Almoço completo', price: 'R$ 83 a R$ 165', note: 'Carne, acompanhamentos e farofa para até 3 ou até 5 pessoas.',
-    cta: 'Ver os kits',
+    href: '/cardapio/#carnes', photo: costela, alt: 'Costela bovina sous vide com farofa em prato azul fosco',
+    tag: 'Cozimento lento', name: 'Costela bovina', price: 'R$ 65', note: 'No sous vide, porção de 500g.',
+    cta: 'Ver a costela',
   },
   {
-    href: '/cardapio/#carnes', photo: costela, alt: 'Costela bovina sous vide com farofa em prato azul fosco',
-    tag: 'Cozimento lento', name: 'Costela sous vide', price: 'R$ 65', note: 'Bovina ou suína, porção de 500g.',
-    cta: 'Ver a costela',
+    href: '/cardapio/#carnes', photo: costelinha, alt: 'Costelinha suína com molho barbecue em prato azul, com um pedaço cortado mostrando a carne',
+    tag: 'Com barbecue', name: 'Costelinha suína', price: 'R$ 65', note: 'No sous vide, com molho barbecue. Porção de 500g.',
+    cta: 'Ver a costelinha',
   },
 ];
 
@@ -92,8 +92,8 @@ const almocoPrices = almoco.items.map((i) => i.price);
 // Os preços do hero levam à seção do cardápio desta página (#cardapio), não às páginas de produto.
 const heroPrices = [
   { name: 'Frango assado', note: 'Inteiro, farofa de brinde', price: `${priceOf(carnes, 'Frango Assado')}`, href: '#cardapio' },
-  { name: 'Kit frango completo', note: 'Com 500g de maionese', price: `${priceOf(carnes, 'Kit Frango Assado Completo')}`, href: '#cardapio' },
-  { name: 'Costela sous vide', note: 'Bovina ou suína, 500g', price: `${priceOf(carnes, 'Costela Bovina')}`, href: '#cardapio' },
+  { name: 'Costela bovina', note: 'Sous vide, 500g', price: `${priceOf(carnes, 'Costela Bovina')}`, href: '#cardapio' },
+  { name: 'Costelinha suína', note: 'Com barbecue, sous vide, 500g', price: `${priceOf(carnes, 'Costelinha Suína')}`, href: '#cardapio' },
   { name: 'Almoço completo', note: 'Para até 3 ou até 5 pessoas', price: `${Math.min(...almocoPrices)} a ${Math.max(...almocoPrices)}`, href: '#cardapio' },
 ];
 

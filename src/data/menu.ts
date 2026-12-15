@@ -12,7 +12,7 @@ export const carnes: Section = {
     { name: 'Frango Assado', detail: 'Farofa de brinde', price: 55 },
     { name: 'Kit Frango Assado Completo', detail: 'Frango assado + 500g de maionese, farofa de brinde', price: 83 },
     { name: 'Kit Coxa e Sobrecoxa', detail: '500g de coxa e sobrecoxa + 250g de maionese, farofa de brinde', price: 52 },
-    { name: 'Costelinha Suína', detail: 'Sous vide', size: '500g', price: 65 },
+    { name: 'Costelinha Suína', detail: 'Sous vide, com molho barbecue', size: '500g', price: 65 },
     { name: 'Costela Bovina', detail: 'Sous vide', size: '500g', price: 65 },
     { name: 'Coxa e Sobrecoxa', size: 'unidade', price: 15 },
   ],
