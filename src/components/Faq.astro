@@ -35,8 +35,64 @@ const ask = whatsappLink('Olá! Tenho uma dúvida sobre a Cheiro Bom:');
           <span class="faq-q">{item.q}</span>
           <span class="faq-sign" aria-hidden="true"><Icon name="plus" /></span>
         </summary>
-        <p>{item.a}</p>
+        <div class="faq-a"><p>{item.a}</p></div>
       </details>
     ))}
   </div>
 </div>
+
+<script>
+  // Abre e fecha as respostas com a mesma curva em todo navegador. O CSS sozinho (interpolate-size) só anima
+  // no Chrome: no Safari e no Firefox a resposta aparecia de uma vez. Sem JS, o <details> funciona normal.
+  const EASING = 'cubic-bezier(.65,0,.35,1)';
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const list of document.querySelectorAll<HTMLElement>('.faq-list')) {
+    const items = [...list.querySelectorAll<HTMLDetailsElement>('details')];
+    const running = new WeakMap<HTMLDetailsElement, Animation[]>();
+    // Uma aberta por vez passa a ser feita aqui: com o name, o navegador fecharia a outra sem animação.
+    for (const d of items) d.removeAttribute('name');
+
+    const run = (d: HTMLDetailsElement, open: boolean) => {
+      const box = d.querySelector<HTMLElement>('.faq-a')!;
+      const text = box.firstElementChild as HTMLElement;
+      // Altura e opacidade atuais, mesmo no meio de outra animação (clique rápido de abrir e fechar).
+      // Fechado, o navegador ainda informa a altura cheia da resposta escondida: aí parte de 0.
+      const from = d.open ? box.getBoundingClientRect().height : 0;
+      const busy = running.has(d);
+      const fromOpacity = busy ? getComputedStyle(text).opacity : open ? '0' : null;
+      running.get(d)?.forEach((a) => a.cancel());
+      d.classList.toggle('is-closing', !open);
+      d.open = true;
+      if (reduced()) {
+        d.open = open;
+        d.classList.remove('is-closing');
+        return;
+      }
+      const to = open ? box.scrollHeight : 0;
+      const height = box.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: open ? 650 : 450, easing: EASING });
+      // Um quadro só: o outro extremo é a opacidade do CSS (0.88), sem salto quando a animação termina.
+      const fade = open
+        ? text.animate([{ opacity: fromOpacity!, translate: '0 0.6rem', offset: 0 }], { duration: 500, delay: busy ? 0 : 150, easing: 'ease-out', fill: 'backwards' })
+        : text.animate(fromOpacity === null ? [{ opacity: 0 }] : [{ opacity: fromOpacity }, { opacity: 0 }], { duration: 250, easing: 'ease-in', fill: 'forwards' });
+      running.set(d, [height, fade]);
+      height.onfinish = () => {
+        running.delete(d);
+        fade.cancel();
+        if (!open) {
+          d.open = false;
+          d.classList.remove('is-closing');
+        }
+      };
+    };
+
+    for (const d of items) {
+      d.querySelector('summary')!.addEventListener('click', (e) => {
+        e.preventDefault();
+        const opening = !d.open || d.classList.contains('is-closing');
+        if (opening) for (const other of items) if (other !== d && other.open && !other.classList.contains('is-closing')) run(other, false);
+        run(d, opening);
+      });
+    }
+  }
+</script>
