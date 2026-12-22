@@ -38,6 +38,18 @@
 .fx-lead { max-width: 24rem; font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.55; text-wrap: pretty; }
 .fx-cta { border-radius: var(--r-sm); }
 
+/* Aviso de esgotado: bilhete tracejado com o mesmo carimbo terracota da linha do cardápio. */
+.fx-aviso {
+  display: grid; justify-items: start; gap: 0.55rem; max-width: 24rem; padding: 0.85rem 1rem 0.9rem;
+  border: 1px dashed rgb(162 69 44 / 0.55); border-radius: var(--r-sm); background: rgb(162 69 44 / 0.06);
+  font-size: 0.9375rem; line-height: 1.45; color: var(--marrom); text-wrap: pretty;
+}
+.fx-aviso-selo {
+  flex: none; padding: 0.35em 0.55em 0.3em; border: 1.5px solid currentColor; border-radius: var(--r-sm);
+  color: var(--terracota); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.16em; line-height: 1; rotate: -3deg;
+}
+.fx-aviso strong { color: var(--terracota); }
+
 /* Guirlanda: a foto ocupa 58% do diâmetro, no vazio central medido na arte (centro 49,42% x 49,56%). */
 .fx-wreath { grid-area: wreath; position: relative; justify-self: center; width: min(78vw, 30rem); aspect-ratio: 900 / 907; }
 .fx-wreath-photo {

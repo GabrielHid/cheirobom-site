@@ -2,7 +2,8 @@
 // unit 'kg': preço por quilo; no pedido o cliente escolhe de meio em meio quilo.
 // about / itemAbout: descrição só para o schema (MenuItem.description) quando o item não tem detalhe visível.
 // Precisa repetir o que a página já mostra, nunca informação nova.
-export type Item = { name: string; detail?: string; size?: string; price: number; unit?: 'kg'; about?: string };
+// esgotado: data das festas em que o item acabou ('natal' ou 'reveillon'). Ganha o selo e sai do pedido dessa data.
+export type Item = { name: string; detail?: string; size?: string; price: number; unit?: 'kg'; about?: string; esgotado?: 'natal' | 'reveillon' };
 export type Section = { id: string; title: string; note?: string; itemAbout?: string; items: Item[] };
 
 export const carnes: Section = {

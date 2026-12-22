@@ -73,7 +73,19 @@ export function startOrder() {
 
   const mode = () => panel.querySelector<HTMLInputElement>('input[name="forma"]:checked')?.value ?? '';
 
+  // Item esgotado na data marcada: sai do pedido e o + trava. A linha já mostra o selo no HTML.
+  function soldOut() {
+    const date = panel.querySelector<HTMLInputElement>('input[name="forma"]:checked')?.dataset.date;
+    for (const [id, row] of known) {
+      const off = !!date && row.dataset.esgotado === date;
+      row.classList.toggle('is-esgotado', off);
+      row.querySelector<HTMLButtonElement>('[data-plus]')!.disabled = off;
+      if (off) delete cart[id];
+    }
+  }
+
   function render() {
+    soldOut();
     const current = lines();
     const total = current.reduce((s, l) => s + l.price * l.qty, 0);
     const units = current.reduce((s, l) => s + l.qty, 0);

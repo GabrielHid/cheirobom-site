@@ -191,6 +191,18 @@ address { font-style: normal; }
 .menu-row[data-item] { grid-template-columns: 1fr auto auto; }
 .menu-row[data-item] .menu-detail { grid-column: 1 / 3; }
 .menu-row.in-order .menu-name { color: var(--selo); }
+
+/* Item esgotado numa data das festas: carimbo inclinado em terracota e o resto da linha apagado
+   enquanto essa data estiver marcada no pedido (.is-esgotado, posto pelo order.ts). */
+.menu-esgotado { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin-top: 0.6rem; }
+.menu-row[data-item] .menu-esgotado { grid-column: 1 / 3; }
+.menu-selo {
+  display: inline-block; padding: 0.3em 0.55em 0.25em; border: 1.5px solid currentColor; border-radius: var(--r-sm);
+  color: var(--terracota, #a2452c); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.16em; line-height: 1; rotate: -3deg;
+}
+.menu-resto { font-size: 0.875rem; font-weight: 600; color: var(--selo); }
+.menu-row.is-esgotado .menu-label, .menu-row.is-esgotado .menu-detail { opacity: 0.55; }
+.menu-row.is-esgotado .menu-price { opacity: 0.55; text-decoration: line-through; text-decoration-thickness: 1px; }
 .stepper { grid-column: 3; grid-row: 1 / span 2; display: flex; align-items: center; gap: 0.25rem; align-self: center; }
 .stepper[hidden] { display: none; }
 .stepper button {

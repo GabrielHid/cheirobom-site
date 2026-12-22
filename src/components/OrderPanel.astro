@@ -4,7 +4,8 @@
 import Icon from './Icon.astro';
 
 // `mark`: HTML de um símbolo próprio da página no lugar do ícone (decorativo, já com aria-hidden).
-type Option = { value: string; label: string; note: string; icon?: string; mark?: string; checked?: boolean };
+// `date`: chave da data das festas ('natal', 'reveillon'): com ela marcada, o item `esgotado` nessa data sai do pedido.
+type Option = { value: string; label: string; note: string; icon?: string; mark?: string; checked?: boolean; date?: string };
 interface Props {
   options?: Option[];
   legend?: string;
@@ -43,7 +44,7 @@ const hasDelivery = options.some((o) => o.value === 'Delivery');
       <legend>{legend}</legend>
       {options.map((o, i) => (
         <label>
-          <input type="radio" name="forma" value={o.value} checked={o.checked ?? i === 0} />
+          <input type="radio" name="forma" value={o.value} checked={o.checked ?? i === 0} data-date={o.date} />
           {o.mark ? <Fragment set:html={o.mark} /> : o.icon && <Icon name={o.icon} />}
           <span>{o.label}<small>{o.note}</small></span>
         </label>

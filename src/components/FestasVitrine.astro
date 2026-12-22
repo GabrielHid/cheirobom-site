@@ -6,10 +6,13 @@
 import Art from './Art.astro';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
-import { ceia, temporada } from '../data/festas';
+import { avisoEsgotado, ceia, temporada } from '../data/festas';
 import { ceuFundo } from '../data/ceu';
 import pernil from '../../assets/menu-natal-e-reveillon/foto-pernil.jpg';
 import guirlanda from '../../assets/natal/guirlanda.webp';
+// Frango em traço (o mesmo da aba "Carnes e kits" da página de Natal), no HTML para herdar a cor (currentColor).
+import frangoRaw from '../../assets/natal/icone-frango.svg?raw';
+const frangoSvg = frangoRaw.replace(/ xmlns="[^"]*"/, '').replace('<svg', '<svg class="vt-aviso-frango" aria-hidden="true" focusable="false"');
 
 const path = '/natal-e-reveillon/';
 const dm = (iso: string) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
@@ -52,6 +55,15 @@ const ceu = ceuFundo();
           <span class="vt-data">{dm(reveillon.encomendaAte)} <small>{weekday(reveillon.encomendaAte)}</small></span>
         </li>
       </ul>
+      {avisoEsgotado && (
+        <p class="vt-aviso">
+          <span class="vt-aviso-marca">
+            <span class="vt-aviso-selo">Esgotado</span>
+            <Fragment set:html={frangoSvg} />
+          </span>
+          <span><strong>{avisoEsgotado.titulo}</strong> {avisoEsgotado.texto}</span>
+        </p>
+      )}
       <a class="btn vt-cta" href={path}><span>Ver o cardápio de fim de ano</span><Icon name="arrow-right" /></a>
     </div>
     </div>
@@ -119,6 +131,29 @@ const ceu = ceuFundo();
   .vt-data small { margin-left: 0.2em; font: 500 0.8125rem/1 var(--text); color: rgb(249 248 245 / 0.72); }
   .vt-cta { margin-top: 0.5rem; border-radius: var(--r-sm); }
 
+  /* Aviso de esgotado: bilhete tracejado em dourado, com carimbo inclinado em vermelho cheio para chamar atenção
+     (o terracota de contorno some no verde escuro). */
+  .vt-aviso {
+    display: flex; align-items: center; gap: 0.9rem; width: 100%; padding: 0.8rem 1rem; text-align: left;
+    border: 1px dashed rgb(205 176 71 / 0.5); border-radius: var(--r-sm); background: rgb(205 176 71 / 0.08);
+    font-size: 0.9375rem; line-height: 1.45; color: rgb(249 248 245 / 0.86); text-wrap: pretty;
+  }
+  .vt-aviso strong { color: var(--papel); }
+  /* Carimbo em cima, o frango em traço dourado embaixo. */
+  .vt-aviso-marca { flex: none; display: grid; justify-items: center; gap: 0.6rem; }
+  .vt-aviso :global(.vt-aviso-frango) { display: block; width: 5.25rem; height: auto; color: var(--farofa); }
+  .vt-aviso-selo {
+    flex: none; padding: 0.4em 0.6em 0.35em; border: 1.5px solid #c4482f; border-radius: var(--r-sm); background: #b23a24;
+    font: 700 0.8125rem/1 var(--caps); letter-spacing: 0.16em; text-transform: uppercase; color: var(--papel); rotate: -6deg;
+  }
+
+  @media (max-width: 47.99rem) {
+    .vt-aviso { flex-direction: column; align-items: flex-start; gap: 0.55rem; }
+    /* Celular: carimbo e frango lado a lado, em cima do texto. */
+    .vt-aviso-marca { display: flex; align-items: center; gap: 0.75rem; }
+    .vt-aviso :global(.vt-aviso-frango) { width: 4rem; }
+    .vt-aviso-selo { rotate: -3deg; }
+  }
   @media (max-width: 29.99rem) {
     .vt-cta { padding-inline: 1rem; font-size: 0.9375rem; letter-spacing: 0.1em; white-space: nowrap; }
   }

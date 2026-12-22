@@ -18,6 +18,13 @@ export const temporada = {
   pix: '(16) 99765-6146',
 };
 
+// Aviso de item esgotado, na página de festas (topo) e na vitrine da home. null tira o aviso.
+// O item em si é marcado com `esgotado` na lista dele (selo na linha e fora do pedido daquela data).
+export const avisoEsgotado: { titulo: string; texto: string } | null = {
+  titulo: 'Frango assado do Natal esgotado.',
+  texto: 'Obrigado a todos os clientes pela preferência! Ainda disponível para o Réveillon.',
+};
+
 // A ceia é o destaque: fica fora das listas e ganha o próprio cartão na página.
 export const ceia = {
   id: 'festas-ceia',
@@ -38,7 +45,7 @@ export const festasCarnes: Section = {
   id: 'festas-carnes',
   title: 'Carnes e kits',
   items: [
-    { name: 'Kit Frango Assado', detail: 'Frango assado + 500g de maionese + 200g de farofa', price: 100 },
+    { name: 'Kit Frango Assado', detail: 'Frango assado + 500g de maionese + 200g de farofa', price: 100, esgotado: 'natal' },
     { name: 'Costela Bovina Sous Vide', size: 'aprox. 500g', price: 80 },
     { name: 'Costelinha Suína Barbecue Sous Vide', size: 'aprox. 500g', price: 80 },
     { name: 'Kit Salada Marroquina', detail: '1kg de salada marroquina + 40 cestinhas', price: 110 },

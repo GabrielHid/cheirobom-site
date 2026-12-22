@@ -12,7 +12,7 @@ import Icon from '../components/Icon.astro';
 import MenuList from '../components/MenuList.astro';
 import OrderPanel from '../components/OrderPanel.astro';
 import { business, whatsappLink } from '../data/business';
-import { ceia, festasAvulsos, festasCarnes, festasMenu, festasSobremesas, temporada } from '../data/festas';
+import { avisoEsgotado, ceia, festasAvulsos, festasCarnes, festasMenu, festasSobremesas, temporada } from '../data/festas';
 import { menuSchema } from '../data/schema';
 import { ceuFundo } from '../data/ceu';
 import salada from '../../assets/raw/salada-marroquina.jpg';
@@ -77,6 +77,7 @@ const datas = [
 const options = datas.map((d, i) => ({
   value: `${d.label}, retirada ${weekday(d.retirada)}, ${dm(d.retirada)}, ${horario}`,
   label: d.label,
+  date: d.mood,
   note: `retire ${weekday(d.retirada, 'short')} ${dm(d.retirada)}, ${horario.replace('das ', '')}`,
   mark: i === 0 ? ramo('', 22, true) : roma('', 24),
 }));
@@ -140,6 +141,12 @@ const tabs = [
           <span class="display fx-rev">e Réveillon</span>
         </h1>
         <p class="fx-lead">Ceia de pernil, carnes sous vide, acompanhamentos por quilo e tortas família, prontos para você só pôr na mesa.</p>
+        {avisoEsgotado && (
+          <p class="fx-aviso">
+            <span class="caps fx-aviso-selo">Esgotado</span>
+            <span class="fx-aviso-txt"><strong>{avisoEsgotado.titulo}</strong> {avisoEsgotado.texto}</span>
+          </p>
+        )}
         <a class="btn btn-verde fx-cta" href="#ceia"><Icon name="gift" /><span>Montar minha ceia</span></a>
       </div>
 

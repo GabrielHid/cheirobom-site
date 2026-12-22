@@ -16,6 +16,11 @@ interface Props {
 }
 
 const { section, heading: Heading = 'h2', hideTitle = false, orderable = false, photo } = Astro.props;
+// Selo de esgotado: o item acabou numa das datas e segue valendo para a outra.
+const esgotado = {
+  natal: { selo: 'Esgotado no Natal', resto: 'Ainda disponível para o Réveillon' },
+  reveillon: { selo: 'Esgotado no Réveillon', resto: 'Ainda disponível para o Natal' },
+};
 ---
 
 <section class:list={['menu-section', { 'has-plate': photo }]} id={section.id} aria-label={hideTitle ? section.title : undefined}>
@@ -36,7 +41,8 @@ const { section, heading: Heading = 'h2', hideTitle = false, orderable = false, 
       const fullName = item.size ? `${item.name} (${item.size})` : item.name;
       return (
         <li
-          class="menu-row"
+          class:list={['menu-row', { 'has-esgotado': item.esgotado }]}
+          data-esgotado={item.esgotado}
           data-item={orderable ? `${section.id}-${i}` : undefined}
           data-name={orderable ? fullName : undefined}
           data-price={orderable ? item.price : undefined}
@@ -49,6 +55,12 @@ const { section, heading: Heading = 'h2', hideTitle = false, orderable = false, 
           </span>
           <span class="price menu-price">R$ {item.price}{item.unit && <small class="menu-unit"> /{item.unit}</small>}</span>
           {item.detail && <span class="menu-detail">{item.detail}</span>}
+          {item.esgotado && (
+            <span class="menu-esgotado">
+              <span class="caps menu-selo">{esgotado[item.esgotado].selo}</span>
+              <span class="menu-resto">{esgotado[item.esgotado].resto}</span>
+            </span>
+          )}
           {orderable && (
             <div class="stepper" data-stepper hidden>
               <button type="button" data-minus aria-label={`Tirar ${fullName}`} disabled><Icon name="minus" /></button>
